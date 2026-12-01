@@ -13,5 +13,9 @@ const CONFIG = {
     ,
     // Vacant land dataset settings
     showVacantLand: true,
+    // Google Form for site contributions. Paste your form link here.
+    // To prefill coordinates, use "Get pre-filled link" in Google Forms and copy the entry.NNN ids.
+    contributeFormUrl: '',
+    contributeFormEntries: { lat: '', lng: '' }, // e.g. { lat: 'entry.123456', lng: 'entry.654321' }
     vacantLandGeojson: 'assets/data/VacantLand_LA.geojson'
 };

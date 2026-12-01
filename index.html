@@ -114,8 +114,15 @@
                 <button class="home-button" onclick="goHome()">← Home</button>
                 <h2 class="section-title">Create</h2>
             </div>
-            <div class="section-content">
-                <div class="placeholder-content">More to come</div>
+            <div class="section-content create-content">
+                <div id="create-map"></div>
+                <aside id="create-panel">
+                    <h3>Share a vacant site</h3>
+                    <p>Click the map to drop a pin on a vacant lot or space. Then contribute stories, memories, photos, sounds or documents about it.</p>
+                    <p id="create-coords" class="create-coords">No pin placed yet.</p>
+                    <a id="create-contribute" class="create-btn disabled" href="#" target="_blank" rel="noopener" aria-disabled="true">Contribute via form →</a>
+                    <button id="create-clear" class="create-btn secondary" type="button">Clear pin</button>
+                </aside>
             </div>
         </div>
 
@@ -159,6 +166,7 @@
     </script>
     <script src="config.js"></script>
     <script src="js/mapbox-scene.js"></script>
+    <script src="js/create-map.js"></script>
     <script src="js/fence-scene.js"></script>
     <script src="js/transition.js"></script>
     <script src="js/timeline-scene.js"></script>
@@ -185,6 +193,9 @@
                 console.log('[Navigation] Added active to:', sceneId);
                 
                 // Initialize the appropriate section
+                if (sceneId === 'create-section' && window.CreateMap) {
+                    window.CreateMap.show();
+                }
                 if (sceneId === 'presence-section') {
                     // Play video when entering presence section
                     const video = document.getElementById('presence-video');

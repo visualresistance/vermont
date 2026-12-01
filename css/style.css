@@ -704,3 +704,24 @@ body {
         margin-bottom: 4px;
     }
 }
+/* Create: pin-drop map */
+.create-content { display: flex; overflow: hidden; }
+#create-map { flex: 1; height: 100%; }
+#create-panel {
+    width: 320px; padding: 24px; background: #111; color: #fff;
+    display: flex; flex-direction: column; gap: 14px; overflow-y: auto;
+}
+#create-panel h3 { margin: 0; font-size: 20px; }
+#create-panel p { margin: 0; line-height: 1.5; font-size: 14px; color: #ccc; }
+.create-coords { font-family: monospace; color: #fff !important; }
+.create-btn {
+    display: block; text-align: center; padding: 12px; border: 1px solid #fff;
+    background: #fff; color: #000; font-weight: 700; text-decoration: none; cursor: pointer; font-size: 14px;
+}
+.create-btn.secondary { background: transparent; color: #fff; }
+.create-btn.disabled { opacity: 0.4; pointer-events: none; }
+@media (max-width: 700px) {
+    .create-content { flex-direction: column; }
+    #create-panel { width: auto; }
+    #create-map { min-height: 55%; }
+}
