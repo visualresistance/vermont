@@ -253,18 +253,6 @@ const MultiVideoViewer = (() => {
                                 Your browser does not support video.
                             </video>
                         </div>
-                        <!-- Overlay controls -->
-                        <div class="three-video-overlay">
-                            <div class="overlay-header">
-                                <div class="overlay-title">Overlapping Videos</div>
-                                <button class="viewer-btn fullscreen-btn" title="Toggle fullscreen">⛶</button>
-                            </div>
-                            <div class="overlay-footer">
-                                <div class="overlay-info">
-                                    3-layer with center opaque | Left & right overlap with transparency
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
