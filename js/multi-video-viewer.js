@@ -232,23 +232,23 @@ const MultiVideoViewer = (() => {
 
                 <div class="video-stage installation-3" style="display: none;">
                     <div class="three-video-container">
-                        <!-- Left Video (Far Left, with transparency) -->
-                        <div class="three-video-layer video-left">
-                            <video id="video-left-3" loop playsinline preload="auto" muted>
-                                ${leftSources}
-                                Your browser does not support video.
-                            </video>
-                        </div>
-                        <!-- Center Video (Opaque, straight edges) -->
+                        <!-- Center Video (Opaque, straight edges) - RENDER FIRST (behind) -->
                         <div class="three-video-layer video-center">
-                            <video id="video-center-3" loop playsinline preload="auto">
+                            <video id="video-center-3" loop playsinline preload="auto" crossOrigin="anonymous">
                                 ${centerSources}
                                 Your browser does not support video.
                             </video>
                         </div>
-                        <!-- Right Video (Far Right, with transparency) -->
+                        <!-- Left Video (Far Left, with transparency) - RENDER ON TOP -->
+                        <div class="three-video-layer video-left">
+                            <video id="video-left-3" loop playsinline preload="auto" crossOrigin="anonymous">
+                                ${leftSources}
+                                Your browser does not support video.
+                            </video>
+                        </div>
+                        <!-- Right Video (Far Right, with transparency) - RENDER ON TOP -->
                         <div class="three-video-layer video-right">
-                            <video id="video-right-3" loop playsinline preload="auto" muted>
+                            <video id="video-right-3" loop playsinline preload="auto" crossOrigin="anonymous">
                                 ${rightSources}
                                 Your browser does not support video.
                             </video>
@@ -390,9 +390,9 @@ const MultiVideoViewer = (() => {
                 // Reset to start
                 video.currentTime = 0;
                 
-                // For Installation 3, only center is unmuted
+                // For Installation 3, all videos should be unmuted
                 if (installationNum === '3') {
-                    video.muted = video.id !== 'video-center-3';
+                    video.muted = false;
                 } else {
                     video.muted = false;
                 }
@@ -429,14 +429,38 @@ const MultiVideoViewer = (() => {
 
             // Wait just a tiny bit for the DOM to settle, then play all at once
             setTimeout(() => {
+                // Set all videos to same currentTime first
+                videos.forEach(video => {
+                    video.currentTime = 0;
+                });
+                
+                // Then start all simultaneously
                 videos.forEach((video, idx) => {
-                    console.log(`[Playback] Starting video ${idx}: ${video.id}`);
+                    console.log(`[Playback] Starting video ${idx}: ${video.id}, muted=${video.muted}`);
+                    
+                    // Add event listeners to monitor playback
+                    video.addEventListener('ended', () => {
+                        console.log(`[Playback] Video ${video.id} ended, should loop`);
+                    });
+                    
+                    video.addEventListener('play', () => {
+                        console.log(`[Playback] Video ${video.id} playing, currentTime=${video.currentTime.toFixed(2)}, muted=${video.muted}`);
+                    });
+                    
+                    video.addEventListener('pause', () => {
+                        console.log(`[Playback] Video ${video.id} paused at currentTime=${video.currentTime.toFixed(2)}`);
+                    });
+                    
+                    // Add audio track event listener
+                    video.addEventListener('audioprocess', () => {
+                        // Monitor for audio dropouts
+                    });
                     
                     const playPromise = video.play();
                     if (playPromise !== undefined) {
                         playPromise
                             .then(() => {
-                                console.log(`[Playback] ✓ ${video.id} playing successfully`);
+                                console.log(`[Playback] ✓ ${video.id} playing successfully, muted=${video.muted}`);
                             })
                             .catch(err => {
                                 console.error(`[Playback] ✗ ${video.id} failed: ${err.name} - ${err.message}`);
@@ -450,32 +474,35 @@ const MultiVideoViewer = (() => {
                 });
             }, 50);
 
-            // Set up minimal sync - only check and fix if videos get WAY out of sync
-            if (syncInterval) clearInterval(syncInterval);
-            
-            syncInterval = setInterval(() => {
-                // Stop syncing if we switched installations
-                if (currentInstallation !== installationNum) {
-                    clearInterval(syncInterval);
-                    return;
-                }
+            // Set up minimal sync - only for Installations 1 & 2
+            // Installation 3 videos should stay naturally synchronized
+            if (installationNum !== '3') {
+                if (syncInterval) clearInterval(syncInterval);
+                
+                syncInterval = setInterval(() => {
+                    // Stop syncing if we switched installations
+                    if (currentInstallation !== installationNum) {
+                        clearInterval(syncInterval);
+                        return;
+                    }
 
-                // Only try to sync if the first video is playing
-                if (videos.length > 0 && !videos[0].paused) {
-                    const primaryTime = videos[0].currentTime;
-                    
-                    // Check other videos
-                    for (let i = 1; i < videos.length; i++) {
-                        const drift = Math.abs(videos[i].currentTime - primaryTime);
+                    // Only try to sync if the first video is playing
+                    if (videos.length > 0 && !videos[0].paused) {
+                        const primaryTime = videos[0].currentTime;
                         
-                        // Only correct if drift is more than 1 second
-                        if (drift > 1.0) {
-                            console.warn(`[Sync] Video ${i} (${videos[i].id}) way out of sync (drift=${drift.toFixed(2)}s), correcting`);
-                            videos[i].currentTime = primaryTime;
+                        // Check other videos
+                        for (let i = 1; i < videos.length; i++) {
+                            const drift = Math.abs(videos[i].currentTime - primaryTime);
+                            
+                            // Only correct if drift is more than 1 second
+                            if (drift > 1.0) {
+                                console.warn(`[Sync] Video ${i} (${videos[i].id}) way out of sync (drift=${drift.toFixed(2)}s), correcting`);
+                                videos[i].currentTime = primaryTime;
+                            }
                         }
                     }
-                }
-            }, 3000); // Check every 3 seconds
+                }, 3000); // Check every 3 seconds
+            }
         };
     }
 
@@ -504,14 +531,14 @@ const MultiVideoViewer = (() => {
 
         console.log('[Audio] Setting up audio for', videos.length, 'videos:', videos.map(v => v.id).join(', '));
 
-        // For Installation 3, use simple muting on video elements
+        // For Installation 3, unmute ALL videos
         if (installationNum === '3') {
             videos.forEach((video, idx) => {
-                const isLeftOrRight = (idx === 0 || idx === 2);
-                video.muted = isLeftOrRight;
-                console.log(`[Audio] ${video.id} -> muted=${isLeftOrRight}`);
+                video.muted = false;
+                video.volume = 1.0;
+                console.log(`[Audio] ${video.id} -> muted=false, volume=1.0`);
             });
-            console.log(`[Audio] Installation 3 audio setup complete`);
+            console.log(`[Audio] Installation 3 audio setup complete - ALL VIDEOS UNMUTED`);
             return;
         }
 
@@ -655,6 +682,7 @@ const MultiVideoViewer = (() => {
         // Pause all videos regardless of class
         const allVideos = document.querySelectorAll('video');
         allVideos.forEach(v => {
+            console.log(`[goToMenu] Pausing ${v.id}`);
             v.pause();
             v.currentTime = 0;
         });

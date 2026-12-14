@@ -501,15 +501,15 @@
     height: 100%;
 }
 
-/* Left video - 30% width (20% solo + 10% overlap) */
+/* Left video - 35% width (more visible, with improved fade) */
 .video-left {
-    width: 30%;
+    width: 35%;
     left: 0;
     opacity: 1;
-    z-index: 1;
-    /* Gradient fade on the right edge for smooth blending */
-    -webkit-mask-image: linear-gradient(90deg, black 0%, black 70%, transparent 100%);
-    mask-image: linear-gradient(90deg, black 0%, black 70%, transparent 100%);
+    z-index: 2;
+    /* Gradient fade on the right edge - mirror of right side */
+    -webkit-mask-image: linear-gradient(90deg, black 0%, black 65%, transparent 100%);
+    mask-image: linear-gradient(90deg, black 0%, black 65%, transparent 100%);
 }
 
 .video-left video {
@@ -518,10 +518,10 @@
     object-fit: cover;
 }
 
-/* Center video - basemap - 80% width (10% overlap + 40% solo + 10% overlap + 20% right) */
+/* Center video - basemap - 70% width positioned at 15% (foundation) */
 .video-center {
-    width: 80%;
-    left: 10%;
+    width: 70%;
+    left: 15%;
     opacity: 1;
     z-index: 1;
 }
@@ -532,15 +532,15 @@
     object-fit: cover;
 }
 
-/* Right video - 30% width (10% overlap + 20% solo) */
+/* Right video - 35% width (more visible) */
 .video-right {
-    width: 30%;
+    width: 35%;
     right: 0;
     opacity: 1;
-    z-index: 1;
-    /* Gradient fade on the left edge for smooth blending */
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 30%, black 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, black 30%, black 100%);
+    z-index: 2;
+    /* Gradient fade on the left edge - 35% fade zone from edge */
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 35%, black 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, black 35%, black 100%);
 }
 
 .video-right video {
