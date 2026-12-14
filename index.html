@@ -19,10 +19,10 @@
             <!-- Full screen with matrix effect -->
             <div class="landing-videos">
                 <div class="video-container video-container-full">
-                    <video id="video-main" class="landing-video" autoplay loop muted playsinline>
-                        <source src="assets/media/walk-right.mov" type="video/mp4">
-                        <source src="assets/media/walk-right.m4v" type="video/mp4">
+                    <video id="video-main" class="landing-video" autoplay loop muted playsinline preload="auto">
+                        <source src="assets/media/walk-right.webm" type="video/webm">
                         <source src="assets/media/walk-right.mp4" type="video/mp4">
+                        <source src="assets/media/walk-right.mov" type="video/quicktime">
                     </video>
                     <canvas id="canvas-main" class="video-scan-canvas"></canvas>
                 </div>
@@ -86,7 +86,7 @@
                 <!-- Default Vermont video -->
                 <div class="vermont-view" id="vermont-view">
                     <video id="presence-video" autoplay loop muted playsinline>
-                        <source src="assets/media/vermont1.mov" type="video/mp4">
+                        <source src="assets/media/vermont1.mov" type="video/quicktime">
                         Your browser does not support the video tag.
                     </video>
                     <div class="vermont-overlay">
@@ -181,6 +181,7 @@
         }
     </script>
     <script src="config.js"></script>
+    <script src="js/video-fallback-handler.js"></script>
     <script src="js/multi-video-viewer.js"></script>
     <script src="js/mapbox-scene.js"></script>
     <script src="js/create-map.js"></script>
@@ -190,6 +191,7 @@
     <script src="js/cases-gallery.js"></script>
     <script src="js/boundary-animation.js"></script>
     <script src="js/video-scan-effect.js"></script>
+    <script src="js/performance-monitor.js"></script>
 
     <script>
         // Navigation logic

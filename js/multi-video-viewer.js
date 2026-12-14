@@ -33,7 +33,7 @@ const MultiVideoViewer = (() => {
         { ext: '.webm', type: 'video/webm;codecs="vp9,opus"' },
         { ext: '.mp4', type: 'video/mp4' },
         { ext: '.m4v', type: 'video/mp4' },
-        { ext: '.mov', type: 'video/mp4' }
+        { ext: '.mov', type: 'video/quicktime' }
     ];
 
     /**
