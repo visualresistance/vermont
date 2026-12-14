@@ -29,8 +29,9 @@ const MultiVideoViewer = (() => {
     };
 
     // Video format priority (fastest/most compatible first)
+    // WebM is 10-20x smaller, so try it first for speed, fallback to MP4
     const videoFormats = [
-        { ext: '.webm', type: 'video/webm;codecs="vp9,opus"' },
+        { ext: '.webm', type: 'video/webm' },
         { ext: '.mp4', type: 'video/mp4' },
         { ext: '.m4v', type: 'video/mp4' },
         { ext: '.mov', type: 'video/quicktime' }
@@ -43,6 +44,50 @@ const MultiVideoViewer = (() => {
         return videoFormats.map(fmt => 
             `<source src="${baseUrl}${fmt.ext}" type="${fmt.type}">`
         ).join('\n');
+    }
+
+    /**
+     * Check if video is ready to play
+     */
+    function checkVideoReadiness() {
+        const videoIds = currentInstallation === '1' 
+            ? ['video-left', 'video-center', 'video-right']
+            : ['video-left-u', 'video-center-u', 'video-right-u'];
+
+        const videos = videoIds.map(id => document.getElementById(id)).filter(v => v);
+        
+        const statuses = videos.map(v => ({
+            id: v.id,
+            readyState: v.readyState,
+            readyStateName: ['HAVE_NOTHING', 'HAVE_METADATA', 'HAVE_CURRENT_DATA', 'HAVE_FUTURE_DATA', 'HAVE_ENOUGH_DATA'][v.readyState],
+            buffered: v.buffered.length > 0 ? Math.round((v.buffered.end(v.buffered.length - 1) / (v.duration || 1)) * 100) + '%' : '0%',
+            networkState: v.networkState,
+            networkStateName: ['NETWORK_EMPTY', 'NETWORK_IDLE', 'NETWORK_LOADING', 'NETWORK_NO_SOURCE'][v.networkState]
+        }));
+
+        return statuses;
+    }
+
+    /**
+     * Monitor video buffering during countdown
+     */
+    function monitorBuffering(installationNum, duration) {
+        const startTime = Date.now();
+        const statusInterval = setInterval(() => {
+            if (currentInstallation !== installationNum) {
+                clearInterval(statusInterval);
+                return;
+            }
+
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            if (elapsed >= duration) {
+                clearInterval(statusInterval);
+                return;
+            }
+
+            const statuses = checkVideoReadiness();
+            console.log(`[Monitor] ${elapsed}s:`, statuses.map(s => `${s.id}: ${s.readyStateName} (${s.buffered})`).join(' | '));
+        }, 2000); // Log every 2 seconds
     }
 
     /**
@@ -83,6 +128,10 @@ const MultiVideoViewer = (() => {
                         <span class="btn-label">Installation 2</span>
                         <span class="btn-description">U-Shaped Room</span>
                     </button>
+                    <button class="installation-btn" data-installation="3">
+                        <span class="btn-label">Installation 3</span>
+                        <span class="btn-description">Edge-to-Edge</span>
+                    </button>
                 </div>
                 <div class="selector-hint">Select an installation to begin</div>
             </div>
@@ -111,6 +160,11 @@ const MultiVideoViewer = (() => {
         viewer.className = 'multi-video-viewer';
         viewer.style.display = 'none';
 
+        // Properly evaluate template functions before inserting HTML
+        const leftSources = buildVideoSources(videoSources.left);
+        const centerSources = buildVideoSources(videoSources.center);
+        const rightSources = buildVideoSources(videoSources.right);
+
         viewer.innerHTML = `
             <div class="video-viewer-header">
                 <button class="viewer-btn home-btn" title="Return to menu">← Menu</button>
@@ -134,20 +188,20 @@ const MultiVideoViewer = (() => {
             <div class="viewer-content">
                 <div class="video-stage installation-1">
                     <div class="video-panel panel-left">
-                        <video id="video-left" class="panel-video" loop muted playsinline preload="auto">
-                            ${buildVideoSources(videoSources.left)}
+                        <video id="video-left" class="panel-video" loop playsinline preload="auto">
+                            ${leftSources}
                             Your browser does not support video.
                         </video>
                     </div>
                     <div class="video-panel panel-center">
-                        <video id="video-center" class="panel-video" loop muted playsinline preload="auto">
-                            ${buildVideoSources(videoSources.center)}
+                        <video id="video-center" class="panel-video" loop playsinline preload="auto">
+                            ${centerSources}
                             Your browser does not support video.
                         </video>
                     </div>
                     <div class="video-panel panel-right">
-                        <video id="video-right" class="panel-video" loop muted playsinline preload="auto">
-                            ${buildVideoSources(videoSources.right)}
+                        <video id="video-right" class="panel-video" loop playsinline preload="auto">
+                            ${rightSources}
                             Your browser does not support video.
                         </video>
                     </div>
@@ -156,22 +210,60 @@ const MultiVideoViewer = (() => {
                 <div class="video-stage installation-2" style="display: none;">
                     <div class="u-room-container">
                         <div class="u-room-left">
-                            <video id="video-left-u" class="panel-video" loop muted playsinline preload="auto">
-                                ${buildVideoSources(videoSources.left)}
+                            <video id="video-left-u" class="panel-video" loop playsinline preload="auto">
+                                ${leftSources}
                                 Your browser does not support video.
                             </video>
                         </div>
                         <div class="u-room-center">
-                            <video id="video-center-u" class="panel-video" loop muted playsinline preload="auto">
-                                ${buildVideoSources(videoSources.center)}
+                            <video id="video-center-u" class="panel-video" loop playsinline preload="auto">
+                                ${centerSources}
                                 Your browser does not support video.
                             </video>
                         </div>
                         <div class="u-room-right">
-                            <video id="video-right-u" class="panel-video" loop muted playsinline preload="auto">
-                                ${buildVideoSources(videoSources.right)}
+                            <video id="video-right-u" class="panel-video" loop playsinline preload="auto">
+                                ${rightSources}
                                 Your browser does not support video.
                             </video>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-stage installation-3" style="display: none;">
+                    <div class="three-video-container">
+                        <!-- Left Video (Far Left, with transparency) -->
+                        <div class="three-video-layer video-left">
+                            <video id="video-left-3" loop playsinline preload="auto" muted>
+                                ${leftSources}
+                                Your browser does not support video.
+                            </video>
+                        </div>
+                        <!-- Center Video (Opaque, straight edges) -->
+                        <div class="three-video-layer video-center">
+                            <video id="video-center-3" loop playsinline preload="auto">
+                                ${centerSources}
+                                Your browser does not support video.
+                            </video>
+                        </div>
+                        <!-- Right Video (Far Right, with transparency) -->
+                        <div class="three-video-layer video-right">
+                            <video id="video-right-3" loop playsinline preload="auto" muted>
+                                ${rightSources}
+                                Your browser does not support video.
+                            </video>
+                        </div>
+                        <!-- Overlay controls -->
+                        <div class="three-video-overlay">
+                            <div class="overlay-header">
+                                <div class="overlay-title">Overlapping Videos</div>
+                                <button class="viewer-btn fullscreen-btn" title="Toggle fullscreen">⛶</button>
+                            </div>
+                            <div class="overlay-footer">
+                                <div class="overlay-info">
+                                    3-layer with center opaque | Left & right overlap with transparency
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -191,9 +283,9 @@ const MultiVideoViewer = (() => {
     }
 
     /**
-     * Start and manage loading countdown timer
+     * Start and manage loading countdown timer with video buffering
      */
-    function startLoadingCountdown(duration = 10) {
+    function startLoadingCountdown(duration = 8) {
         const countdownEl = document.getElementById('loading-countdown');
         const timerValue = document.getElementById('timer-value');
         const progressBar = document.getElementById('countdown-progress');
@@ -228,6 +320,12 @@ const MultiVideoViewer = (() => {
             if (remaining === 0 || elapsed >= duration) {
                 clearInterval(loadingCountdown);
                 countdownEl.style.display = 'none';
+                
+                // Trigger playback callback when countdown completes
+                if (window.startPlaybackCallback) {
+                    console.log('[Countdown] Complete! Starting video playback');
+                    window.startPlaybackCallback();
+                }
             }
         }, 100);
     }
@@ -248,132 +346,268 @@ const MultiVideoViewer = (() => {
             viewer.classList.add('active');
         }
 
-        // Update title
+        // Update title and display correct installation
         if (installationNum === '1') {
             title.textContent = 'Installation 1: Linear View';
             document.querySelector('.installation-1').style.display = 'flex';
             document.querySelector('.installation-2').style.display = 'none';
-        } else {
+            document.querySelector('.installation-3').style.display = 'none';
+        } else if (installationNum === '2') {
             title.textContent = 'Installation 2: U-Shaped Room';
             document.querySelector('.installation-1').style.display = 'none';
             document.querySelector('.installation-2').style.display = 'flex';
+            document.querySelector('.installation-3').style.display = 'none';
+        } else if (installationNum === '3') {
+            title.textContent = 'Installation 3: Edge-to-Edge Immersive';
+            document.querySelector('.installation-1').style.display = 'none';
+            document.querySelector('.installation-2').style.display = 'none';
+            document.querySelector('.installation-3').style.display = 'flex';
         }
 
-        // Start countdown and load videos
-        startLoadingCountdown(8);
+        // Start countdown and load videos - increased to 15 seconds for robust buffering
+        startLoadingCountdown(15);
+        monitorBuffering(installationNum, 15);  // Monitor buffering during countdown
         playVideos(installationNum);
         setupAudio(installationNum);
     }
 
     /**
-     * Play all videos synchronized
+     * Play all videos - ultra-simple for maximum compatibility
      */
     function playVideos(installationNum) {
         const videoIds = installationNum === '1' 
             ? ['video-left', 'video-center', 'video-right']
-            : ['video-left-u', 'video-center-u', 'video-right-u'];
+            : installationNum === '2'
+            ? ['video-left-u', 'video-center-u', 'video-right-u']
+            : ['video-left-3', 'video-center-3', 'video-right-3'];
 
-        const videos = videoIds.map(id => document.getElementById(id)).filter(v => v);
+        const videos = videoIds.map(id => {
+            const el = document.getElementById(id);
+            if (!el) {
+                console.error(`[PlayVideos] Element with id "${id}" not found`);
+            }
+            return el;
+        }).filter(v => v);
         
-        if (!videos.length) return;
+        if (!videos.length) {
+            console.error('[MultiVideoViewer] No videos found for installation', installationNum);
+            return;
+        }
 
-        // Reset to start
-        videos.forEach(video => {
-            video.currentTime = 0;
-            videosLoadingStatus[video.id] = 'loading';
+        console.log(`[PlayVideos] Setting up ${videos.length} videos for installation ${installationNum}`);
+
+        // Ensure all videos are ready for playback
+        videos.forEach((video, idx) => {
+            try {
+                // Reset to start
+                video.currentTime = 0;
+                
+                // For Installation 3, only center is unmuted
+                if (installationNum === '3') {
+                    video.muted = video.id !== 'video-center-3';
+                } else {
+                    video.muted = false;
+                }
+                video.volume = 1.0;
+                
+                // Allow loading
+                video.crossOrigin = 'anonymous';
+                
+                // Start preload immediately
+                if (video.load) {
+                    video.load();
+                }
+                
+                console.log(`[PlayVideos] Video ${idx} (${video.id}): setup complete, muted=${video.muted}, volume=${video.volume}`);
+            } catch (err) {
+                console.error(`[PlayVideos] Error setting up video ${idx}:`, err);
+            }
         });
 
-        // Start preloading
-        setTimeout(() => {
-            videos.forEach(video => {
-                video.play().catch(err => console.log('Video play error:', err));
+        // Replace the callback to start playback when countdown finishes
+        window.startPlaybackCallback = () => {
+            console.log(`[Playback] Countdown finished! Starting ${videos.length} videos`);
+            
+            // Check video status before playing
+            videos.forEach((video, idx) => {
+                const readyState = ['NOTHING', 'METADATA', 'CURRENT', 'FUTURE', 'ENOUGH'][video.readyState] || 'UNKNOWN';
+                console.log(`[Playback] Video ${idx} (${video.id}): readyState=${readyState}, duration=${video.duration}s, canPlay=${!video.paused}`);
             });
-        }, 100);
+            
+            // Reset all to start
+            videos.forEach(video => {
+                video.currentTime = 0;
+            });
 
-        // Clear any existing sync interval
-        if (syncInterval) clearInterval(syncInterval);
-
-        // Periodic sync check to prevent drift
-        syncInterval = setInterval(() => {
-            if (currentInstallation !== installationNum) {
-                clearInterval(syncInterval);
-                return;
-            }
-
-            if (videos.length > 0 && videos[0].currentTime > 0) {
-                const refTime = videos[0].currentTime;
+            // Wait just a tiny bit for the DOM to settle, then play all at once
+            setTimeout(() => {
                 videos.forEach((video, idx) => {
-                    if (idx > 0 && Math.abs(video.currentTime - refTime) > 0.15) {
-                        video.currentTime = refTime;
+                    console.log(`[Playback] Starting video ${idx}: ${video.id}`);
+                    
+                    const playPromise = video.play();
+                    if (playPromise !== undefined) {
+                        playPromise
+                            .then(() => {
+                                console.log(`[Playback] ✓ ${video.id} playing successfully`);
+                            })
+                            .catch(err => {
+                                console.error(`[Playback] ✗ ${video.id} failed: ${err.name} - ${err.message}`);
+                                // Try again after a short delay
+                                setTimeout(() => {
+                                    console.log(`[Playback] Retrying ${video.id}`);
+                                    video.play().catch(e2 => console.error(`[Playback] Retry failed for ${video.id}:`, e2.message));
+                                }, 500);
+                            });
                     }
                 });
-            }
-        }, 500);
+            }, 50);
+
+            // Set up minimal sync - only check and fix if videos get WAY out of sync
+            if (syncInterval) clearInterval(syncInterval);
+            
+            syncInterval = setInterval(() => {
+                // Stop syncing if we switched installations
+                if (currentInstallation !== installationNum) {
+                    clearInterval(syncInterval);
+                    return;
+                }
+
+                // Only try to sync if the first video is playing
+                if (videos.length > 0 && !videos[0].paused) {
+                    const primaryTime = videos[0].currentTime;
+                    
+                    // Check other videos
+                    for (let i = 1; i < videos.length; i++) {
+                        const drift = Math.abs(videos[i].currentTime - primaryTime);
+                        
+                        // Only correct if drift is more than 1 second
+                        if (drift > 1.0) {
+                            console.warn(`[Sync] Video ${i} (${videos[i].id}) way out of sync (drift=${drift.toFixed(2)}s), correcting`);
+                            videos[i].currentTime = primaryTime;
+                        }
+                    }
+                }
+            }, 3000); // Check every 3 seconds
+        };
     }
 
     /**
      * Setup spatial audio with Web Audio API
      */
     function setupAudio(installationNum) {
+        console.log(`[Audio] SETUP CALLED for Installation ${installationNum}`);
+        
         const videoIds = installationNum === '1' 
             ? ['video-left', 'video-center', 'video-right']
-            : ['video-left-u', 'video-center-u', 'video-right-u'];
+            : installationNum === '2'
+            ? ['video-left-u', 'video-center-u', 'video-right-u']
+            : ['video-left-3', 'video-center-3', 'video-right-3'];
 
-        const videos = videoIds.map(id => document.getElementById(id)).filter(v => v);
+        const videos = videoIds.map(id => {
+            const el = document.getElementById(id);
+            if (!el) console.log(`[Audio] Video NOT FOUND: ${id}`);
+            return el;
+        }).filter(v => v);
         
-        if (!videos.length) return;
+        if (!videos.length) {
+            console.log('[Audio] No videos found, skipping audio setup');
+            return;
+        }
 
-        // Create Web Audio API context if not exists
-        if (!window.audioContext) {
-            try {
+        console.log('[Audio] Setting up audio for', videos.length, 'videos:', videos.map(v => v.id).join(', '));
+
+        // For Installation 3, use simple muting on video elements
+        if (installationNum === '3') {
+            videos.forEach((video, idx) => {
+                const isLeftOrRight = (idx === 0 || idx === 2);
+                video.muted = isLeftOrRight;
+                console.log(`[Audio] ${video.id} -> muted=${isLeftOrRight}`);
+            });
+            console.log(`[Audio] Installation 3 audio setup complete`);
+            return;
+        }
+
+        // For Installations 1 & 2, try to use Web Audio API
+        try {
+            if (!window.audioContext) {
                 window.audioContext = new (window.AudioContext || window.webkitAudioContext)();
-            } catch (err) {
-                console.log('Web Audio API not available:', err);
-                return;
+                console.log('[Audio] Created new AudioContext, state:', window.audioContext.state);
+            } else {
+                console.log('[Audio] Using existing AudioContext, state:', window.audioContext.state);
             }
+        } catch (err) {
+            console.warn('[Audio] Web Audio API not available:', err.message);
+            console.log('[Audio] Videos will play their native audio');
+            return;
         }
 
         const ctx = window.audioContext;
 
-        // Resume audio context if suspended (required by browsers)
+        // Try to resume the context (browsers require user interaction)
         if (ctx.state === 'suspended') {
-            ctx.resume().catch(err => console.log('Audio context resume error:', err));
+            console.log('[Audio] Context suspended, attempting resume');
+            ctx.resume()
+                .then(() => console.log('[Audio] Context resumed'))
+                .catch(err => console.warn('[Audio] Could not resume context:', err.message));
         }
 
+        // Connect all videos through the audio context
         videos.forEach((video, idx) => {
             try {
+                // Check if already connected
+                if (video.dataset.audioConnected === 'true') {
+                    console.log(`[Audio] ${video.id} already connected`);
+                    return;
+                }
+
                 const source = ctx.createMediaElementAudioSource(video);
                 const gain = ctx.createGain();
                 
-                // Set initial gains based on spatial position
+                // Set channel-specific gains
                 if (idx === 0) {
+                    // Left channel
                     gain.gain.value = 0.8;
                     audioGains.left = gain;
+                    console.log(`[Audio] ${video.id} (LEFT) connected, gain=0.8`);
                 } else if (idx === 1) {
+                    // Center channel
                     gain.gain.value = 1.0;
                     audioGains.center = gain;
+                    console.log(`[Audio] ${video.id} (CENTER) connected, gain=1.0`);
                 } else {
+                    // Right channel
                     gain.gain.value = 0.8;
                     audioGains.right = gain;
+                    console.log(`[Audio] ${video.id} (RIGHT) connected, gain=0.8`);
                 }
 
                 source.connect(gain);
                 gain.connect(ctx.destination);
+                video.dataset.audioConnected = 'true';
+                
             } catch (err) {
-                console.log('Audio setup error for video', idx, ':', err);
+                console.warn(`[Audio] Could not set up Web Audio for ${video.id}:`, err.message);
+                console.log(`[Audio] ${video.id} will use native audio playback`);
             }
         });
 
         // Setup audio control listener
         const audioToggle = document.getElementById('audio-toggle');
         if (audioToggle) {
-            audioToggle.removeEventListener('change', null);
-            audioToggle.addEventListener('change', (e) => {
+            // Remove any existing listeners
+            audioToggle.removeEventListener('change', audioToggle._changeHandler);
+            
+            // Add new listener
+            audioToggle._changeHandler = (e) => {
+                console.log('[Audio] Mix changed to:', e.target.value);
                 applyAudioMix(e.target.value);
-            });
+            };
+            audioToggle.addEventListener('change', audioToggle._changeHandler);
+            
+            console.log('[Audio] Audio control listener set up');
         }
 
-        // Apply default mix
+        // Apply default mix (all channels)
         applyAudioMix('all');
     }
 
@@ -430,8 +664,12 @@ const MultiVideoViewer = (() => {
      * Go back to installation menu
      */
     function goToMenu() {
-        const videos = document.querySelectorAll('.panel-video');
-        videos.forEach(v => v.pause());
+        // Pause all videos regardless of class
+        const allVideos = document.querySelectorAll('video');
+        allVideos.forEach(v => {
+            v.pause();
+            v.currentTime = 0;
+        });
         
         if (syncInterval) {
             clearInterval(syncInterval);

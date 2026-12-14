@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Installation 3 Preview - Edge-to-Edge</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, #00ffff, #0099ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .preview-container {
+            background: #1a1a2e;
+            border: 2px solid #00ffff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+        }
+
+        .preview-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #00ffff;
+            text-transform: uppercase;
+        }
+
+        .ascii-layout {
+            background: #0a0a0a;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            padding: 20px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .feature-box {
+            background: rgba(0, 255, 255, 0.05);
+            border-left: 3px solid #00ffff;
+            padding: 15px;
+            border-radius: 4px;
+        }
+
+        .feature-box h3 {
+            color: #00ffff;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .feature-box p {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #00ffff, #0099ff);
+            border: none;
+            color: #000;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 40px rgba(0, 255, 255, 0.6);
+        }
+
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(0, 255, 255, 0.05);
+        }
+
+        .specs-table th,
+        .specs-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        .specs-table th {
+            background: rgba(0, 255, 255, 0.1);
+            font-weight: bold;
+            color: #00ffff;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .specs-table td {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .layer-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .layer-1 { background: #ff006e; }
+        .layer-2 { background: #fb5607; }
+        .layer-3 { background: #ffbe0b; }
+        .layer-4 { background: #8338ec; }
+        .layer-5 { background: #3a86ff; }
+
+        .code-block {
+            background: #0a0a0a;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 0.85rem;
+            margin: 15px 0;
+            color: #00ffff;
+        }
+
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .feature-list {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 Installation 3: Edge-to-Edge Immersive</h1>
+        <p class="subtitle">Full-Screen Video Composition with Overlapping Transparency</p>
+
+        <div class="preview-container">
+            <div class="preview-title">📐 Layout Architecture</div>
+            <div class="ascii-layout">
+┌──────────────────────────────────────────────────────┐
+│                                                      │
+│    ╔════════════════════╦════════════════════╗      │
+│    ║   TOP-LEFT        ║   TOP-RIGHT        ║      │
+│    ║   (Video: LEFT)   ║  (Video: RIGHT)    ║      │
+│    ║   Clip-path:      ║  Clip-path:        ║      │
+│    ║   Angled Left     ║  Angled Right      ║      │
+│    ╠════════════════════╬════════════════════╣      │
+│    ║                   ║                    ║      │
+│    ║      ╔════════════════╗                ║      │
+│    ║      ║  CENTER LAYER  ║                ║      │
+│    ║      ║  (Octagon)     ║                ║      │
+│    ║      ║  Primary Audio ║                ║      │
+│    ║      ╚════════════════╝                ║      │
+│    ║                                        ║      │
+│    ║   BOTTOM-LEFT   │   BOTTOM-RIGHT      ║      │
+│    ║  (Video: CENTER)│  (Video: LEFT)      ║      │
+│    ║   Angled Down-L │  Angled Down-R      ║      │
+│    ╚════════════════════╬════════════════════╝      │
+│                        │                           │
+│       Transparency Zones (Gradients)               │
+│       Overlap Blending Creates Depth               │
+│                                                      │
+└──────────────────────────────────────────────────────┘
+
+              🌍 FULL EDGE-TO-EDGE COVERAGE 🌍
+            </div>
+
+            <div class="feature-list">
+                <div class="feature-box">
+                    <h3>🎥 5 Video Layers</h3>
+                    <p>Top-Left • Top-Right • Bottom-Left • Bottom-Right • Center Overlay</p>
+                </div>
+                <div class="feature-box">
+                    <h3>✨ Transparency Blending</h3>
+                    <p>Opacity: 85-95% per layer. Radial gradients create smooth transitions.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>🔊 Smart Audio Mixing</h3>
+                    <p>Center video unmuted (primary). Peripheral videos muted (visual only).</p>
+                </div>
+                <div class="feature-box">
+                    <h3>📱 Responsive Design</h3>
+                    <p>Desktop: Full 5-layer. Mobile: Single optimized layer.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="preview-container">
+            <div class="preview-title">🎨 Layer Composition</div>
+            <table class="specs-table">
+                <thead>
+                    <tr>
+                        <th>Layer</th>
+                        <th>Video Source</th>
+                        <th>Clipping</th>
+                        <th>Opacity</th>
+                        <th>Audio</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="layer-indicator layer-1"></span>Top-Left</td>
+                        <td>Video_LEFT</td>
+                        <td>Angled Polygon (85% clip)</td>
+                        <td>90%</td>
+                        <td>Muted</td>
+                    </tr>
+                    <tr>
+                        <td><span class="layer-indicator layer-2"></span>Top-Right</td>
+                        <td>Video_RIGHT</td>
+                        <td>Angled Polygon (15% clip)</td>
+                        <td>85%</td>
+                        <td>Muted</td>
+                    </tr>
+                    <tr>
+                        <td><span class="layer-indicator layer-3"></span>Bottom-Left</td>
+                        <td>Video_CENTER</td>
+                        <td>Angled Polygon (85% clip)</td>
+                        <td>85%</td>
+                        <td>Muted</td>
+                    </tr>
+                    <tr>
+                        <td><span class="layer-indicator layer-4"></span>Bottom-Right</td>
+                        <td>Video_LEFT</td>
+                        <td>Angled Polygon (15% clip)</td>
+                        <td>90%</td>
+                        <td>Muted</td>
+                    </tr>
+                    <tr>
+                        <td><span class="layer-indicator layer-5"></span>Center</td>
+                        <td>Video_CENTER</td>
+                        <td>Octagon (25-75% clip)</td>
+                        <td>95%</td>
+                        <td>✓ Unmuted</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="preview-container">
+            <div class="preview-title">🔧 Technical Implementation</div>
+            
+            <h3 style="color: #00ffff; margin-top: 20px; margin-bottom: 10px;">CSS Clip-Paths</h3>
+            <div class="code-block">
+video-layer-tl:  polygon(0 0, 100% 0, 85% 100%, 0 100%)
+video-layer-tr:  polygon(15% 0, 100% 0, 100% 100%, 0 100%)
+video-layer-bl:  polygon(0 0, 85% 0, 100% 100%, 0 100%)
+video-layer-br:  polygon(0 0, 100% 0, 100% 100%, 15% 100%)
+video-center:    polygon(25% 0, 75% 0, 100% 25%, 100% 75%, 75% 100%, 25% 100%, 0 75%, 0 25%)
+            </div>
+
+            <h3 style="color: #00ffff; margin-top: 20px; margin-bottom: 10px;">Features</h3>
+            <ul style="margin-left: 20px; color: rgba(255, 255, 255, 0.8);">
+                <li>✓ Full-screen edge-to-edge coverage</li>
+                <li>✓ Synchronized multi-video playback</li>
+                <li>✓ Transparency blending between layers</li>
+                <li>✓ 15-second loading countdown with progress</li>
+                <li>✓ Fullscreen toggle capability</li>
+                <li>✓ Responsive breakpoints for all devices</li>
+                <li>✓ GPU-accelerated clip-path rendering</li>
+                <li>✓ Automatic audio context management</li>
+                <li>✓ Progressive video format fallback (WebM → MP4)</li>
+                <li>✓ 5-layer immersive composition</li>
+            </ul>
+        </div>
+
+        <div class="preview-container">
+            <div class="preview-title">🚀 How to Experience It</div>
+            <ol style="margin-left: 20px; color: rgba(255, 255, 255, 0.8); line-height: 2;">
+                <li>Open the site in your browser</li>
+                <li>Navigate to "Presence" section</li>
+                <li>Click "Explore Installations"</li>
+                <li>Select <strong>"Installation 3: Edge-to-Edge"</strong></li>
+                <li>Wait for 15-second loading countdown</li>
+                <li>Experience the immersive 5-layer composition</li>
+                <li>Toggle fullscreen for maximum impact</li>
+                <li>Return to menu to compare installations</li>
+            </ol>
+        </div>
+
+        <div style="text-align: center; margin: 40px 0;">
+            <a href="http://localhost:8000/" class="cta-button">→ Open Application ←</a>
+        </div>
+
+        <footer>
+            Installation 3: Edge-to-Edge Immersive | December 14, 2026
+            <br>
+            Full-screen, edge-to-edge video composition with overlapping transparency
+        </footer>
+    </div>
+</body>
+</html>
