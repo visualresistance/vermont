@@ -725,3 +725,72 @@ body {
     #create-panel { width: auto; }
     #create-map { min-height: 55%; }
 }
+
+/* ===== PRESENCE SECTION STYLES ===== */
+#presence-section {
+    width: 100%;
+    height: 100%;
+    background: #000;
+}
+
+#presence-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.presence-view {
+    width: 100%;
+    height: 100%;
+}
+
+.vermont-view {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#presence-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+}
+
+.vermont-overlay {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 10;
+    display: flex;
+    gap: 1rem;
+}
+
+.explore-btn {
+    padding: 0.75rem 1.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+    backdrop-filter: blur(10px);
+}
+
+.explore-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.6);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.1);
+}
+
+.explore-btn:active {
+    transform: translateY(0);
+}

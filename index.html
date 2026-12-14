@@ -10,6 +10,7 @@
     <script src='https://api.mapbox.com/mapbox-gl-js/v3.0.1/mapbox-gl.js'></script>
     
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/multi-video-viewer.css">
 </head>
 <body>
     <div id="app">
@@ -81,10 +82,25 @@
 
         <!-- Presence Section -->
         <div id="presence-section" class="scene">
-            <video id="presence-video" autoplay loop muted playsinline>
-                <source src="assets/media/vermont1.mov" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
+            <div id="presence-container" class="presence-view">
+                <!-- Default Vermont video -->
+                <div class="vermont-view" id="vermont-view">
+                    <video id="presence-video" autoplay loop muted playsinline>
+                        <source src="assets/media/vermont1.mov" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="vermont-overlay">
+                        <button id="explore-installations-btn" class="explore-btn">
+                            Explore Installations
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Multi-video installations -->
+                <div id="multi-video-container" style="display: none;">
+                    <!-- Content loaded by multi-video-viewer.js -->
+                </div>
+            </div>
         </div>
 
         <!-- Maps Section (Map) -->
@@ -165,6 +181,7 @@
         }
     </script>
     <script src="config.js"></script>
+    <script src="js/multi-video-viewer.js"></script>
     <script src="js/mapbox-scene.js"></script>
     <script src="js/create-map.js"></script>
     <script src="js/fence-scene.js"></script>
@@ -249,6 +266,20 @@
             // Initialize landing page animation
             if (window.landingAnimation) {
                 window.landingAnimation.init();
+            }
+            
+            // Setup presence section interactions
+            const exploreBtn = document.getElementById('explore-installations-btn');
+            if (exploreBtn) {
+                exploreBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const vermonView = document.getElementById('vermont-view');
+                    const multiVideoContainer = document.getElementById('multi-video-container');
+                    if (vermonView && multiVideoContainer) {
+                        vermonView.style.display = 'none';
+                        multiVideoContainer.style.display = 'flex';
+                    }
+                });
             }
             
             // Setup presence video click-to-home

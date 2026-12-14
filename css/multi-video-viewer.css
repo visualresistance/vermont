@@ -1,0 +1,515 @@
+/* ===================================
+   MULTI-VIDEO VIEWER STYLES
+   Installation 1 & 2 Experiences
+   =================================== */
+
+#multi-video-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background: #000;
+    overflow: hidden;
+}
+
+/* ===== INSTALLATION SELECTOR ===== */
+.installation-selector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #000 0%, #1a1a2e 100%);
+    z-index: 10;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.selector-content {
+    text-align: center;
+    color: #fff;
+}
+
+.selector-title {
+    font-size: 3rem;
+    font-weight: 300;
+    margin-bottom: 3rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.selector-buttons {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.installation-btn {
+    padding: 1.5rem 3rem;
+    min-width: 200px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.installation-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+}
+
+.installation-btn:active {
+    transform: translateY(-1px);
+}
+
+.btn-label {
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.btn-description {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+}
+
+.selector-hint {
+    font-size: 0.95rem;
+    opacity: 0.6;
+    letter-spacing: 0.5px;
+}
+
+/* ===== MULTI-VIDEO VIEWER ===== */
+.multi-video-viewer {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    background: #000;
+}
+
+.multi-video-viewer.active {
+    display: flex;
+}
+
+/* Header */
+.video-viewer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.installation-title {
+    color: #fff;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    flex: 1;
+    text-align: center;
+}
+
+.viewer-btn {
+    padding: 0.5rem 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    border-radius: 4px;
+}
+
+.viewer-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.home-btn {
+    min-width: 100px;
+}
+
+.fullscreen-btn {
+    min-width: 50px;
+}
+
+/* Viewer Content */
+.viewer-content {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.video-stage {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===== INSTALLATION 1: LINEAR VIEW ===== */
+.installation-1 {
+    display: flex;
+    gap: 1.5rem;
+    padding: 2rem;
+    perspective: 1200px;
+}
+
+.video-panel {
+    position: relative;
+    flex: 1;
+    height: 100%;
+    max-height: 100%;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #000;
+    transform: scale(1);
+    transition: transform 0.3s ease;
+}
+
+.panel-left {
+    transform: perspective(1200px) rotateY(5deg) rotateX(0deg);
+}
+
+.panel-center {
+    z-index: 2;
+}
+
+.panel-right {
+    transform: perspective(1200px) rotateY(-5deg) rotateX(0deg);
+}
+
+.video-panel:hover {
+    transform: scale(1.02) !important;
+}
+
+.panel-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ===== INSTALLATION 2: U-SHAPED ROOM ===== */
+.u-room-container {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-rows: 100%;
+    gap: 1rem;
+    padding: 2rem;
+    perspective: 2000px;
+}
+
+.u-room-left,
+.u-room-center,
+.u-room-right {
+    position: relative;
+    overflow: hidden;
+    background: #000;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.u-room-left {
+    transform: perspective(2000px) rotateY(25deg) rotateZ(-5deg);
+}
+
+.u-room-center {
+    transform: perspective(2000px) rotateX(0deg) scale(1);
+}
+
+.u-room-right {
+    transform: perspective(2000px) rotateY(-25deg) rotateZ(5deg);
+}
+
+.u-room-left .panel-video,
+.u-room-center .panel-video,
+.u-room-right .panel-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ===== AUDIO CONTROL ===== */
+.audio-control {
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    color: #fff;
+}
+
+.audio-control label {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#audio-toggle {
+    padding: 0.5rem 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+#audio-toggle:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+#audio-toggle option {
+    background: #1a1a2e;
+    color: #fff;
+}
+
+/* ===== LOADING COUNTDOWN ===== */
+.loading-countdown {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.countdown-content {
+    text-align: center;
+    color: #fff;
+}
+
+.countdown-text {
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 2rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.countdown-timer {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.timer-value {
+    font-size: 5rem;
+    font-weight: 300;
+    color: #00ffff;
+    font-variant-numeric: tabular-nums;
+    min-width: 120px;
+}
+
+.timer-unit {
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: lowercase;
+}
+
+.countdown-bar {
+    width: 300px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+}
+
+.countdown-progress {
+    height: 100%;
+    background: linear-gradient(90deg, #00ffff, #0099ff);
+    width: 0%;
+    transition: width 0.1s linear;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.5), inset 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+.countdown-status {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* ===== RESPONSIVE COUNTDOWN ===== */
+@media (max-width: 768px) {
+    .countdown-text {
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .timer-value {
+        font-size: 3rem;
+        min-width: 80px;
+    }
+
+    .timer-unit {
+        font-size: 1rem;
+    }
+
+    .countdown-bar {
+        width: 200px;
+        margin: 0 auto 1rem;
+    }
+
+    .countdown-status {
+        font-size: 0.85rem;
+    }
+}
+
+/* ===== LOADING COUNTDOWN ===== */
+@media (max-width: 1024px) {
+    .installation-1 {
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .u-room-container {
+        grid-template-columns: 1fr 1.5fr 1fr;
+        gap: 0.5rem;
+        padding: 1rem;
+    }
+
+    .selector-title {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .installation-btn {
+        min-width: 150px;
+        padding: 1rem 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .installation-1 {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0.5rem;
+    }
+
+    .u-room-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        gap: 0.5rem;
+        padding: 0.5rem;
+    }
+
+    .u-room-left,
+    .u-room-center,
+    .u-room-right {
+        transform: none !important;
+        min-height: 300px;
+    }
+
+    .video-viewer-header {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0.5rem;
+    }
+
+    .installation-title {
+        font-size: 0.9rem;
+    }
+
+    .selector-title {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .selector-buttons {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .installation-btn {
+        width: 100%;
+        min-width: auto;
+    }
+
+    .audio-control {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0.5rem;
+    }
+}
+
+/* ===== FULLSCREEN ===== */
+#multi-video-container:fullscreen {
+    z-index: 999999;
+}
+
+.multi-video-viewer:fullscreen {
+    width: 100vw;
+    height: 100vh;
+}
+
+.video-stage:fullscreen {
+    width: 100vw;
+    height: 100vh;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.installation-btn {
+    animation: slideInUp 0.6s ease-out backwards;
+}
+
+.installation-btn:nth-child(2) {
+    animation-delay: 0.1s;
+}
